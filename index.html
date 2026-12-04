@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <h1>Expense Tracker</h1>
+            <p>Manage your money smartly</p>
+        </header>
+
+        <!-- Dashboard Summary -->
+        <section class="summary">
+
+            <div class="card">
+                <h3>Total Balance</h3>
+                <h2 id="balance">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Income</h3>
+                <h2 id="income">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <h2 id="expense">₹0</h2>
+            </div>
+
+        </section>
+
+        <!-- Add Transaction Form -->
+        <section class="form-section">
+
+            <h2>Add New Transaction</h2>
+
+            <form id="expense-form">
+
+                <label for="title">Transaction Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="e.g. Salary, Food"
+                    required
+                >
+
+                <label for="amount">Amount (₹)</label>
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="type">Transaction Type</label>
+                <select id="type" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+
+                <button type="submit">Add Transaction</button>
+
+            </form>
+
+        </section>
+
+        <!-- Transaction History -->
+        <section class="history-section">
+
+            <h2>Transaction History</h2>
+
+            <!-- Search -->
+            <input
+                type="text"
+                id="search"
+                placeholder="Search transactions..."
+            >
+
+            <!-- Filter -->
+            <select id="filter">
+                <option value="all">All Transactions</option>
+                <option value="income">Income Only</option>
+                <option value="expense">Expenses Only</option>
+            </select>
+
+            <!-- Transaction List -->
+            <div id="transaction-list"></div>
+
+            <p id="empty-message">No transactions yet.</p>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
